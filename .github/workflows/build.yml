@@ -16,7 +16,7 @@ jobs:
         run: |
           cp mkfls/unix/* .
           chmod +x configure install-sh mkinstalldirs
-          ./configure
+          CFLAGS='-O2 -std=gnu17' ./configure
       - name: Build
         run: make -j"$(nproc)"
       - name: Smoke test
@@ -51,7 +51,7 @@ jobs:
         run: |
           cp mkfls/nt95-mingw/* .
           sed -i 's/-mno-cygwin//g' Makefile
-          make
+          CFLAGS='-std=gnu17 -include nt/w32tools.h' make
       - name: Package
         run: |
           mkdir -p dist/binkd-win64
