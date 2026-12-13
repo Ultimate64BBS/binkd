@@ -51,7 +51,7 @@ jobs:
         run: |
           cp mkfls/nt95-mingw/* .
           sed -i 's/-mno-cygwin//g' Makefile
-          CFLAGS='-std=gnu17 -include nt/w32tools.h' make
+          CFLAGS='-std=gnu17 -include windows.h -include nt/w32tools.h' make
       - name: Package
         run: |
           mkdir -p dist/binkd-win64
