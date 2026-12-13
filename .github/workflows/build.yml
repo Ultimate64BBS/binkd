@@ -55,7 +55,7 @@ jobs:
       - name: Package
         run: |
           mkdir -p dist/binkd-win64
-          cp "$(find . -name binkd.exe | head -n1)" binkd.cfg README.md COPYING dist/binkd-win64/
+          cp "$(find . -name "binkd*.exe" | head -n1)" binkd.cfg README.md COPYING dist/binkd-win64/
       - uses: actions/upload-artifact@v4
         with:
           name: binkd-win64
